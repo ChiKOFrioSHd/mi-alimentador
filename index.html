@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Alimentador</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#1c1c1e;--mut:#63636a;--bd:rgba(60,60,67,.14);--soft:rgba(118,118,128,.12);--thumb:#fff;--bar:rgba(242,242,247,.82);--ac:#007aff;--fill:#0071e3;--n:#c2410c;--a:#6741d9;--p:#087f5b;--ba:#6741d9;--bp:#087f5b;--bn:#c2410c;--bx:#63636a;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mut:#a1a1a8;--bd:rgba(84,84,88,.55);--soft:rgba(118,118,128,.24);--thumb:#636366;--bar:rgba(0,0,0,.78);--ac:#0a84ff;--n:#ff9f0a;--a:#bf9bff;--p:#30d158;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mut:#a1a1a8;--bd:rgba(84,84,88,.55);--soft:rgba(118,118,128,.24);--thumb:#636366;--bar:rgba(0,0,0,.78);--ac:#0a84ff;--n:#ff9f0a;--a:#bf9bff;--p:#30d158;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;max-width:560px;margin-inline:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);margin:0 -16px;padding:12px 16px 10px;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:0}h3{font-size:17px;font-weight:600;letter-spacing:-.2px;margin:0 0 10px}
+#cl{font-size:11px;text-align:right}
+.mut{color:var(--mut);font-size:13px;margin:4px 0}.mut:empty{display:none}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:0 0 14px}
+button,select,input{font:inherit;color:var(--tx);background:var(--soft);border:0;border-radius:12px;padding:10px 12px;min-height:44px;min-width:0}
+select option{background:var(--card);color:var(--tx)}
+button{cursor:pointer;font-weight:600;transition:transform .15s,opacity .15s}button:active{transform:scale(.96);opacity:.75}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.seg{display:flex;margin-top:10px;background:var(--soft);padding:2px;border-radius:10px}.seg button{flex:1;background:none;min-height:34px;padding:4px;font-size:14px;border-radius:8px}.seg .on{background:var(--thumb);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.hero{text-align:center;padding:6px 0 14px}.hero .big{font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:6px 0}.hero .big.txt{font-size:28px;letter-spacing:-.5px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns button{min-height:72px;border-radius:18px;font-size:16px;line-height:1.25;color:#fff}.btns button:last-child:nth-child(odd){grid-column:1/-1;min-height:52px}
+.go{width:100%;min-height:52px;border-radius:14px;background:var(--fill);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1;min-width:90px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:.5px solid var(--bd);padding:11px 0 3px}.eta{font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:.5px solid var(--bd);text-align:left}th{color:var(--mut);font-size:12px;font-weight:500}
+.day{font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 2px}
+.reg{display:flex;align-items:center;gap:10px;border-bottom:.5px solid var(--bd);padding:7px 0}.reg>div{flex:1;min-width:0}.reg button{width:44px;padding:0;background:none;color:var(--ac)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+details.card summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}details.card>summary::after{content:"›";color:var(--mut);font-size:22px;line-height:1;transition:transform .2s}details.card[open]>summary::after{transform:rotate(90deg)}details[open]>summary{margin-bottom:8px}
+.sub summary{cursor:pointer;color:var(--ac);font-size:14px;padding:8px 0}
+.lec{margin:4px 0 8px}.lec b{display:block;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tiles div{background:var(--soft);border-radius:14px;padding:10px 12px}.tiles b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.tiles span{font-size:12px;color:var(--mut)}
+.barras{display:flex;align-items:flex-end;gap:5px;margin-top:12px;overflow-x:auto;padding-bottom:4px}.barras button{flex:1 0 40px;min-width:40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:none;padding:0;border-radius:8px;font-size:11px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.barras .alto{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:130px;width:100%}.barras .alto i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;opacity:.4}.barras .on{color:var(--tx)}.barras .on i{opacity:1}.barras .on .hh{background:var(--tx);color:var(--card);border-radius:8px;padding:1px 5px}
+.escala{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:10px 0 0}.escala i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.prob{margin-top:12px}.prob div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;font-variant-numeric:tabular-nums}.prob .via{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prob .via i{display:block;height:100%;border-radius:5px}
+.parte{border-top:.5px solid var(--bd);margin-top:14px;padding-top:12px}
+.modal{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:536px;max-height:70vh;overflow:auto;margin:0 auto;z-index:20;box-shadow:0 12px 48px rgba(0,0,0,.35);border:.5px solid var(--bd)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.kpi{border-radius:20px;padding:14px;color:#fff}.kpi b{display:block;font-size:30px;line-height:1.15;letter-spacing:-1px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:6px;margin-top:10px}.cols>div{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mut)}.cols .alto{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:112px;font-weight:700;color:var(--tx)}.cols i{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px}
+.hbar{display:grid;grid-template-columns:76px 1fr 58px;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}.hbar .via{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.hbar .via i{display:block;height:100%;border-radius:6px}.hbar b{text-align:right}
+.ruta{display:flex;align-items:center;margin:14px 0 4px}.parada{text-align:center;font-size:11px;font-weight:600;width:64px;flex:none}.parada i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:4px solid var(--card);box-shadow:0 0 0 3px currentColor}.via2{flex:1;text-align:center;font-size:18px;font-weight:700;border-bottom:3px dashed var(--bd);padding-bottom:2px;margin-bottom:18px}
+.aro{display:flex;align-items:center;gap:16px}.aro svg{width:110px;flex:none}.aro b{font-size:22px;display:block}
+.calor{display:grid;grid-template-columns:16px repeat(11,1fr);gap:3px;font-size:10px;color:var(--mut);text-align:center;align-items:center}.calor i{display:block;aspect-ratio:1;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}.calor i u{position:absolute;inset:0;background:var(--ac)}
+.ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;margin-right:10px;font-style:normal;font-size:16px}summary .tit{display:flex;align-items:center}
+#av{border:2px solid #ff3b30}
+svg{width:100%;height:auto;display:block}
+textarea{width:100%;height:70px;font-size:12px;background:var(--soft);color:var(--tx);border:0;border-radius:12px;padding:10px}
+section{display:none}section.on{display:block;padding-top:4px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--bd);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:9}
+nav button{flex:1;max-width:130px;background:none;padding:6px 2px;font-size:11px;font-weight:500;color:var(--mut)}nav svg{width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav .on{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="top"><h1><img src="icon-192.png" alt="" width="30" height="30" style="vertical-align:-6px;margin-right:8px">Mi Alimentador</h1><span id="cl" class="mut"></span></div>
+<div class="seg"><button id="sI" class="on" onclick="setDir('i')">Ida</button><button id="sV" onclick="setDir('v')">Vuelta</button></div></header>
+
+<div class="card" id="av" role="alert" hidden></div>
+<div class="card modal" id="dlg" role="dialog" hidden></div>
+<div class="card modal" id="ed" role="dialog" hidden><h3>Editar registro</h3>
+<div class="row"><input type="date" id="edd" aria-label="Fecha"><input type="time" id="edt" aria-label="Hora"></div>
+<div class="row"><select id="edr" aria-label="Sentido"><option value="i">Ida</option><option value="v">Vuelta</option></select><select id="edp" aria-label="Punto"><option value="n">Naranjal</option><option value="a">La avenida</option><option value="p">Mi paradero</option><option value="x">Bus seguido</option></select></div>
+<p class="mut">Espera en minutos (vacío si no la mediste)</p>
+<div class="row"><input type="number" id="edw" min="0" step="0.1" inputmode="decimal" aria-label="Espera en minutos"></div>
+<p class="mut" id="ede" role="alert"></p>
+<div class="row"><button class="go" onclick="guardarEd()">Guardar</button><button onclick="$('ed').hidden=true">Cancelar</button></div></div>
+
+<section id="s-now" class="on">
+<div class="card" id="lv"></div>
+<div class="card" id="wt"></div>
+<div class="card"><h3>Anotar ahora</h3>
+<div class="btns" id="bt"></div>
+<p class="mut" id="msg" role="status"></p><p class="mut" id="rec"></p></div>
+</section>
+
+<section id="s-plan">
+<div class="card"><h3>¿A qué hora estaré en el punto?</h3>
+<div class="row"><input type="time" id="pt" oninput="plan()"><select id="pk" onchange="plan()"><option value="h">Como hoy</option><option value="L">Lun–Vie</option><option value="S">Sábado</option><option value="D">Domingo / feriado</option></select></div>
+<div id="pl"></div>
+<p class="mut">Según las esperas que mediste con el cronómetro.</p></div>
+<div class="card"><h3>Espera según la hora del día</h3>
+<select id="pp" onchange="plan()" style="width:100%"><option value="p">Mi paradero</option><option value="a">La avenida</option><option value="n">Naranjal</option></select>
+<div id="ec"></div></div>
+</section>
+
+<section id="s-stats">
+<div class="kpis" id="rs"></div>
+<div class="card"><h3>Mi espera real</h3><div id="ew"></div></div>
+<div class="card"><h3>Tiempos de recorrido</h3><div id="vj"></div></div>
+<div class="card"><h3>Buses seguidos</h3><div id="bu"></div></div>
+<div class="card"><h3>Por punto</h3><select id="sp" onchange="render()" style="width:100%" aria-label="Punto a analizar"><option value="p">Mi paradero</option><option value="a">La avenida</option><option value="n">Naranjal</option></select>
+<h3 style="margin-top:16px">Cada cuánto pasa</h3><div id="fq"></div>
+<h3 style="margin-top:18px">Horarios que más se repiten</h3><div id="hr"></div></div>
+<div class="card"><h3>Cuándo tengo más datos</h3><div id="cv"></div></div>
+</section>
+
+<section id="s-data">
+<details class="card"><summary><span class="tit"><i class="ico" style="background:#007aff">💾</i>Respaldo</span></summary>
+<div class="row"><button class="go" onclick="bajar()">Descargar respaldo</button><button id="bsh" onclick="compartir()" hidden>Compartir</button></div>
+<p class="mut" id="rec2"></p></details>
+<details class="card"><summary><span class="tit"><i class="ico" style="background:#34c759">🕘</i>Historial</span></summary>
+<div class="row"><select id="fp" aria-label="Filtrar por punto" onchange="MAX=40;tabla()"><option value="">Todos los puntos</option><option value="n">Naranjal</option><option value="a">La avenida</option><option value="p">Mi paradero</option><option value="x">Bus seguido</option></select><select id="fm" aria-label="Filtrar por mes" onchange="MAX=40;tabla()"></select></div>
+<div id="tb"></div></details>
+<details class="card"><summary><span class="tit"><i class="ico" style="background:#ff9f0a">✏️</i>Agregar a mano</span></summary>
+<div class="row"><input type="date" id="md"><input type="time" id="mt"></div>
+<div class="row"><select id="mdr"><option value="i">Ida</option><option value="v">Vuelta</option></select><select id="mp"><option value="n">Naranjal</option><option value="a">La avenida</option><option value="p">Mi paradero</option><option value="x">Bus seguido</option></select></div>
+<div class="row"><button onclick="man()">Agregar</button></div>
+<p class="mut">Usa la fecha real del calendario (00:10 lleva la fecha del día siguiente).</p></details>
+<details class="card"><summary><span class="tit"><i class="ico" style="background:#8e8e93">📥</i>Importar y recuperar</span></summary>
+<div class="row"><button onclick="$('arch').click()">Importar archivo</button><button onclick="recuperar()">Recuperar copia automática</button></div>
+<textarea id="bk" style="margin-top:8px" placeholder="O pega aquí el texto de un respaldo"></textarea>
+<div class="row"><button onclick="exp()">Copiar respaldo</button><button onclick="imp()">Importar texto</button></div>
+<input type="file" id="arch" accept=".txt,.json,text/plain,application/json" onchange="leer(this)" hidden></details>
+</section>
+
+<nav>
+<button id="b-now" class="on" onclick="tab('now')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ahora</button>
+<button id="b-plan" onclick="tab('plan')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Planear</button>
+<button id="b-stats" onclick="tab('stats')"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>Stats</button>
+<button id="b-data" onclick="tab('data')"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Datos</button>
+</nav>
+
+<script>
+const K='an18_v1',P={n:'Naranjal',a:'La avenida',p:'Mi paradero',x:'Bus seguido'},ROUTE={i:['a','p','n'],v:['n','a']};
+let D=[],DIR='i',ref=null,Q=Promise.resolve(),WAIT=null;
+let BLOQ=false,AVISO='';
+{let raw=null;try{raw=localStorage.getItem(K);const a=JSON.parse(raw||'[]');if(!Array.isArray(a))throw 0;D=a}catch(e){D=[];
+if(raw==null){BLOQ=true;AVISO='⚠ No puedo leer los datos de este navegador. No se guardará nada para no pisarlos.'}
+else try{localStorage.setItem('an18_danado_'+Date.now(),raw);AVISO='⚠ Los datos guardados estaban dañados. Guardé una copia aparte sin tocarla. Importa tu último respaldo.'}catch(x){BLOQ=true;AVISO='⚠ Los datos guardados están dañados y no pude copiarlos. No se guardará nada para no pisarlos.'}}}
+try{WAIT=JSON.parse(localStorage.getItem('an18_w')||'null')}catch(e){WAIT=null}
+const $=id=>document.getElementById(id),z=n=>String(n).padStart(2,'0');
+const ds=t=>t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());
+const fmt=m=>{m=Math.round(m);m=((m%1440)+1440)%1440;return z(Math.floor(m/60))+':'+z(m%60)};
+const st=a=>{const n=a.length;if(!n)return{n:0};const mean=a.reduce((x,y)=>x+y,0)/n;return{n,mean,sd:n>1?Math.sqrt(a.reduce((x,y)=>x+(y-mean)**2,0)/(n-1)):0}};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+const pd=d=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()-1);return ds(t)};
+const nz=r=>r.m<240?Object.assign({},r,{d:pd(r.d),m:r.m+1440}):r;
+const N=()=>D.map(nz),R=()=>N().filter(r=>(r.t||'i')===DIR);
+const FJ=new Set(['01-01','05-01','06-07','06-29','07-23','07-28','07-29','08-06','08-30','10-08','11-01','12-08','12-09','12-25']);
+// Jueves y Viernes Santo de cualquier año (se calculan a partir del Domingo de Pascua)
+function santa(y){const a=y%19,b=Math.floor(y/100),c=y%100,g=Math.floor((8*b+13)/25),e=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,q=Math.floor((a+11*e+22*l)/451),n=e+l-7*q+114,pascua=Date.UTC(y,Math.floor(n/31)-1,n%31+1);return[3,2].map(k=>new Date(pascua-k*864e5).toISOString().slice(0,10))}
+const dt=d=>{if(FJ.has(d.slice(5))||santa(+d.slice(0,4)).includes(d))return'D';const g=new Date(d+'T00:00').getDay();return g===0?'D':g===6?'S':'L'};
+const cl=t=>{$('cl').textContent=t};
+function cloud(){if(!ref)return;const rows=JSON.parse(JSON.stringify(D));Q=Q.then(()=>ref.set({rows,t:Date.now(),w:WAIT||false})).then(()=>cl('☁ Guardado'),e=>cl('⚠ Sin nube: datos solo en este navegador'))}
+const aviso=t=>{$('av').textContent=t;$('av').hidden=!t};
+const lee=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch(e){return def}};
+const pone=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const NOGUARDA='⚠ NO se pudo guardar en este navegador. Ve a Datos y descarga un respaldo ahora.';
+function save(){const ok=!BLOQ&&pone(K,D);if(!ok)aviso(BLOQ?AVISO:NOGUARDA);else if($('av').textContent===NOGUARDA)aviso('');cloud();return ok}
+// Copia automática (las 5 últimas) antes de borrar o importar
+function copia(){if(!D.length)return true;const c=lee('an18_auto',[]);c.push({f:Date.now(),rows:D});while(c.length>5)c.shift();const ok=pone('an18_auto',c);if(!ok)aviso('⚠ No pude hacer la copia automática, así que no cambié nada. Descarga un respaldo.');return ok}
+function dialogo(texto,botones){const d=$('dlg');d.textContent='';const p=document.createElement('p');p.textContent=texto;p.style.margin='0';const f=document.createElement('div');f.className='row';
+botones.forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{d.hidden=true;if(fn)fn()};f.appendChild(b)});d.append(p,f);d.hidden=false}
+const igual=r=>[r.d,r.p,r.t||'i',r.m].join('|');
+const valido=r=>r&&typeof r.i==='number'&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&Object.hasOwn(P,r.p)&&(r.t==null||r.t==='i'||r.t==='v')&&typeof r.m==='number'&&r.m>=0&&r.m<1440&&(r.w==null||typeof r.w==='number');
+// Registros de "otros" que todavía no están aquí
+function faltan(otros){const ids=new Set(D.map(r=>r.i)),cs=new Set(D.map(igual));return otros.filter(r=>{if(ids.has(r.i)||cs.has(igual(r)))return false;ids.add(r.i);return true})}
+function sumar(n){if(!copia())return;const ids=new Set(n.map(r=>r.i));pone('an18_del',lee('an18_del',[]).filter(i=>!ids.has(i)));D=D.concat(n);const ok=save();render();if(ok)dialogo('Listo: se sumaron '+n.length+'. Ahora hay '+D.length+' registros.',[['Cerrar']])}
+const tbl=(h,rows)=>'<div class="tbl"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.join('')+'</table></div>';
+const row=(k,e)=>`<div class="rw"><div><b style="color:var(--${k})">${P[k]}</b><div class="mut">${e.sub}</div></div><div class="eta">${e.main}</div></div>`;
+const wkOf=()=>{const v=$('pk').value,t=new Date();return v==='h'?dt(t.getHours()<4?pd(ds(t)):ds(t)):v};
+
+const TOQUE={};
+function add(k){const t=new Date(),r={i:Date.now()+Math.random(),d:ds(t),p:k,t:DIR,m:t.getHours()*60+t.getMinutes()+t.getSeconds()/60};let ex='';
+// Doble toque: "Bus seguido" solo frena rebotes (0.5 s); los demás puntos, 60 s
+const seg=k==='x'?0.5:60,ult=TOQUE[DIR+k];
+if((ult&&Date.now()-ult<seg*1000)||(k!=='x'&&D.some(q=>q.p===k&&(q.t||'i')===DIR&&q.d===r.d&&Math.abs(q.m-r.m)*60<seg))){$('msg').textContent='Ya anoté "'+P[k]+'" hace un momento. No lo dupliqué.';return}
+TOQUE[DIR+k]=Date.now();
+if(WAIT&&WAIT.k===k&&WAIT.t===DIR){r.w=Math.round((Date.now()-WAIT.t0)/6000)/10;ex=' · esperaste '+r.w+' min';setWait(null)}
+D.push(r);const ok=save();$('msg').textContent=(ok?'✓ ':'⚠ SIN GUARDAR: ')+P[k]+' ('+(DIR==='v'?'vuelta':'ida')+') a las '+z(t.getHours())+':'+z(t.getMinutes())+ex;render()}
+const BOARD={i:'p',v:'n'};
+const BTN={i:[['a','Pasó por la avenida','--a'],['p','Llegó a mi paradero','--p'],['n','Llegó a Naranjal','--n'],['x','Pasó otro seguido','#475467']],v:[['n','Llegó a Naranjal (lo abordo)','--n'],['a','Llegó a la avenida (me bajo)','--a'],['x','Pasó otro seguido','#475467']]};
+function btns(){$('bt').innerHTML=BTN[DIR].map(b=>`<button style="background:var(--b${b[0]})" onclick="add('${b[0]}')">${b[1]}</button>`).join('')}
+function setWait(v){WAIT=v;try{localStorage.setItem('an18_w',JSON.stringify(v))}catch(e){};cloud();live()}
+function waitCard(){const b=BOARD[DIR];let h='';if(WAIT&&Date.now()-WAIT.t0>108e5)WAIT=null;
+if(WAIT){const s=Math.floor((Date.now()-WAIT.t0)/1000),t=new Date(WAIT.t0);h=`<div class="hero" style="padding:0"><div class="big" id="wtm">${z(Math.floor(s/60))}:${z(s%60)}</div><p class="mut">Esperando en ${P[WAIT.k].toLowerCase()} desde ${z(t.getHours())}:${z(t.getMinutes())} (${WAIT.t==='v'?'vuelta':'ida'}). Cuando llegue el bus, toca el botón de ese punto.</p></div><div class="row"><button onclick="setWait(null);waitCard()">Cancelar espera</button></div>`}
+else h=`<button class="go" onclick="setWait({t0:Date.now(),k:'${b}',t:DIR});waitCard()">⏱ Llegué a ${P[b].toLowerCase()} · empezar a esperar</button>`;
+$('wt').innerHTML=h}
+// ---- Gráficos de Stats ----
+const horasFr=t=>`<span class="mut" style="display:block;margin:0;font-size:11px">${t}</span>`;
+const FR=[['Mañana'+horasFr('4 a 12 h'),'#ffb300'],['Tarde'+horasFr('12 a 18 h'),'#ff7a30'],['Noche'+horasFr('18 a 4 h'),'#6e6be8']];
+const columnas=a=>{const mx=Math.max(1,...a.map(x=>x[1]));return'<div class="cols">'+a.map(([l,v,c])=>`<div><div class="alto"><span>${v}</span><i style="height:${v?Math.max(6,Math.round(88*v/mx)):2}px;background:${c}"></i></div>${l}</div>`).join('')+'</div>'};
+const barras=a=>{const mx=Math.max(1,...a.map(x=>x[1]));return a.map(([l,v,t,c])=>`<div class="hbar"><span>${l}</span><div class="via"><i style="width:${Math.round(100*v/mx)}%;background:${c}"></i></div><b>${t}</b></div>`).join('')};
+const kpi=(v,l,c)=>`<div class="kpi" style="background:${c}"><span>${l}</span><b>${v}</b></div>`;
+function resumen(){const A=R(),w=A.filter(r=>r.w!=null&&r.p===BOARD[DIR]).map(r=>r.w),rt=ROUTE[DIR],v=viajes(BOARD[DIR],rt[rt.length-1],null).map(x=>x.d);
+$('rs').innerHTML=kpi(w.length?Math.round(med(w))+' min':'–','Espera típica','#0071e3')+kpi(v.length?Math.round(med(v))+' min':'–','Viaje hasta '+P[rt[rt.length-1]].replace('La ','la '),'#6741d9')+kpi(new Set(A.map(r=>r.d)).size,'Días registrados','#087f5b')+kpi(w.length,'Esperas medidas','#c2410c')}
+function esperas(){resumen();const A=R().filter(r=>r.w!=null&&r.p===BOARD[DIR]);
+if(!A.length){$('ew').innerHTML='<p class="mut">Usa el cronómetro de la pestaña Ahora: al llegar al punto toca "empezar a esperar" y luego el botón de llegada del bus.</p>';return}
+const w=A.map(r=>r.w),G=[['0–5',0,5,'#34c759'],['5–10',5,10,'#a6d63a'],['10–15',10,15,'#ffb300'],['15–20',15,20,'#ff7a30'],['20+',20,1e9,'#ff453a']];
+const ult=[...A].sort((x,y)=>x.d===y.d?x.m-y.m:(x.d<y.d?-1:1)).slice(-10);
+$('ew').innerHTML='<p class="mut">Cuántas veces esperaste cada cantidad de minutos</p>'+columnas(G.map(([l,a,b,c])=>[l,w.filter(x=>x>=a&&x<b).length,c]))+
+'<p class="mut" style="margin-top:18px">Tus últimas esperas (minutos)</p>'+columnas(ult.map(r=>[Number(r.d.slice(8))+'/'+Number(r.d.slice(5,7)),Math.round(r.w),colEspera(r.w)]))+
+'<p class="mut" style="margin-top:18px">Espera típica según la hora</p>'+barras(FR.map(([l,c],f)=>{const a=A.filter(r=>franja(r.m)===f).map(r=>r.w);return a.length?[l,med(a),Math.round(med(a))+' min',c]:null}).filter(Boolean))}
+function man(){const d=$('md').value,t=$('mt').value;if(!d||!t)return;const[h,m]=t.split(':').map(Number),r={i:Date.now()+Math.random(),d,p:$('mp').value,t:$('mdr').value,m:h*60+m};
+if(r.t==='v'&&r.p==='p'){dialogo('En la vuelta te bajas en la avenida: no se registra Mi paradero.',[['Cerrar']]);return}
+if(D.some(q=>igual(q)===igual(r))){dialogo('Ese registro ya existe. No lo dupliqué.',[['Cerrar']]);return}
+D.push(r);const ok=save();render();if(ok)dialogo('Registro agregado.',[['Cerrar']])}
+function del(i){const r=D.find(x=>x.i===i);if(!r)return;
+dialogo('¿Borrar '+P[r.p]+' del '+r.d.slice(5)+' a las '+fmt(r.m)+'?',[['Sí, borrar',()=>{if(!copia())return;const pos=D.indexOf(r);D=D.filter(x=>x!==r);pone('an18_del',lee('an18_del',[]).concat(i));save();render();
+dialogo('Registro borrado.',[['Deshacer',()=>{D.splice(pos,0,r);pone('an18_del',lee('an18_del',[]).filter(x=>x!==i));save();render()}],['Cerrar']])}],['No']])}
+function setDir(v){DIR=v;$('sI').classList.toggle('on',v==='i');$('sV').classList.toggle('on',v==='v');$('mdr').value=v;render()}
+function tab(n){['now','plan','stats','data'].forEach(x=>{$('s-'+x).classList.toggle('on',x===n);$('b-'+x).classList.toggle('on',x===n)});window.scrollTo(0,0);if(n==='plan')plan()}
+
+function pairs(rs,u,v){const U=rs.filter(r=>r.p===u).map(r=>r.m).sort((a,b)=>a-b),V=rs.filter(r=>r.p===v).map(r=>r.m).sort((a,b)=>a-b),used=new Set(),out=[];
+V.forEach(m=>{let j=-1;U.forEach((x,i)=>{if(x<m&&m-x<=60&&!used.has(i))j=i});if(j>=0){used.add(j);out.push({s:U[j],d:m-U[j]})}});return out}
+// Franja del día: 0 mañana, 1 tarde, 2 noche
+const franja=m=>m<720?0:m<1080?1:2;
+const viajes=(u,v,ex)=>{const g={};R().forEach(r=>{if(r.d!==ex)(g[r.d]=g[r.d]||[]).push(r)});return[].concat(...Object.values(g).map(rs=>pairs(rs,u,v)))};
+// Usa los viajes de la misma franja si hay 5 o más; si no, todos
+function segs(u,v,ex,m){const A=viajes(u,v,ex),f=m==null?[]:A.filter(x=>franja(x.s)===franja(m));return(f.length>=5?f:A).map(x=>x.d)}
+// La estimación usa solo esperas medidas con el cronómetro, en el punto donde subes
+const cuantil=(a,p)=>{a=[...a].sort((x,y)=>x-y);const i=(a.length-1)*p,l=Math.floor(i);return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*(i-l)};
+const rango=a=>[cuantil(a,.15),cuantil(a,.85)];
+const txr=(a,b)=>Math.round(a)===Math.round(b)?String(Math.round(a)):Math.round(a)+'–'+Math.round(b);
+// Buses que anotaste en un punto entre dos horas, tengan o no espera medida
+const vistosEn=(k,desde,hasta)=>R().filter(r=>r.p===k&&r.m>=desde&&r.m<hasta).sort((a,b)=>a.m-b.m);
+const cuando=a=>[...a].reverse().slice(0,4).map(v=>{const o=D.find(x=>x.i===v.i)||v;return fmt(v.m)+' ('+fecha(o.d)+')'}).join(', ')+(a.length>4?' y '+(a.length-4)+' más':'');
+function predict(k,m,wkd){if(k!==BOARD[DIR])return{w:[],otro:true,lbl:''};
+const A=R().filter(r=>r.p===k&&r.w!=null),vistos=vistosEn(k,m-.5,m+30.5);
+// No se calcula espera más tarde que el último bus anotado aquí, ni sin una espera medida a 30 min o menos
+const ultimo=Math.max(...R().filter(r=>r.p===k).map(r=>r.m));
+if(m>ultimo)return{w:[],sin:true,ultimo,vistos,lbl:''};
+if(!A.some(r=>Math.abs(r.m-r.w-m)<=30))return{w:[],sin:true,vistos,lbl:''};
+const cerca=A.filter(r=>Math.abs(r.m-r.w-m)<=120),tipo=cerca.filter(r=>dt(r.d)===wkd);
+const[S,lbl]=tipo.length>=5?[tipo,'a esta hora y tipo de día']:[cerca,'a esta hora (±2 h)'];
+return{w:S.map(r=>r.w),vistos,lbl}}
+function est(r,m){if(r.otro)return{main:'—',sub:'Aquí no mido tu espera'};
+const n=r.w.length;
+if(n<3&&r.vistos.length)return{main:'Visto '+fmt(r.vistos[0].m),sub:'A esta hora sí lo anotaste: '+cuando(r.vistos)+'. Faltan esperas medidas para calcular minutos'};
+if(r.sin)return{main:'Sin datos',sub:Number.isFinite(r.ultimo)?'Lo más tarde que anotaste un bus aquí fue a las '+fmt(r.ultimo):'No anotaste buses ni mediste esperas a esta hora'};
+if(n<3)return{main:'Faltan datos',sub:'Usa el cronómetro: hay '+n+' medición(es) a esta hora, necesito 3'};
+const[a,b]=rango(r.w);return{main:txr(a,b)+' min',sub:'Típico '+Math.round(med(r.w))+' · pasaría '+fmt(m+a)+' a '+fmt(m+b)+' · '+n+' mediciones '+r.lbl}}
+// Con el cronómetro corriendo: cuánto falta, según las veces que esperaste más que ahora
+function falta(k,m,wkd){const el=(Date.now()-WAIT.t0)/60000,r=predict(k,m-el,wkd);if(r.w.length<3)return est(r,m);
+const q=r.w.filter(w=>w>el).map(w=>w-el),ya='Llevas '+Math.floor(el)+' min';
+if(!q.length)return{main:'En cualquier momento',sub:ya+', más que en tus mediciones'};
+const[a,b]=rango(q);return{main:txr(a,b)+' min',sub:ya+' · basado en '+q.length+(q.length>1?' esperas más largas':' espera más larga')}}
+
+function live(){const nw=new Date();let m=nw.getHours()*60+nw.getMinutes()+nw.getSeconds()/60;const ea=m<240;if(ea)m+=1440;
+const tdy=ea?pd(ds(nw)):ds(nw),wkd=dt(tdy),rt=ROUTE[DIR],T=R().filter(r=>r.d===tdy);
+let foco=BOARD[DIR];
+const E=rt.map((k,i)=>{let e=null;
+if(i>0){const pv=rt[i-1],pm=Math.max(-1,...T.filter(r=>r.p===pv).map(r=>r.m));
+if(pm>0&&m-pm<=45&&!T.some(r=>r.p===k&&r.m>pm)){const dl=segs(pv,k,tdy,pm);if(dl.length){const eta=pm+med(dl);if(eta>=m-3){const[p,q]=rango(dl),a=Math.max(0,pm+p-m),b=Math.max(0,pm+q-m);foco=k;e={main:b<1?'Ya llega':txr(a,b)+' min',sub:'Pasó por '+P[pv]+' a las '+fmt(pm)+' · llega '+fmt(pm+p)+' a '+fmt(pm+q)+' · por ruta ('+dl.length+' viaje'+(dl.length>1?'s':'')+')'}}}}}
+if(!e&&WAIT&&WAIT.k===k&&WAIT.t===DIR&&k===BOARD[DIR])e=falta(k,m,wkd);
+if(!e){e=est(predict(k,m,wkd),m);if(i>0&&k!==BOARD[DIR])e.sub='Aparece cuando anotes el punto anterior'}return{k,e}});
+const f=E.find(x=>x.k===foco);
+$('lv').innerHTML=`<div class="hero"><div class="mut">Próximo en <b style="color:var(--${f.k})">${P[f.k].toLowerCase()}</b></div><div class="big${/\d/.test(f.e.main)?'':' txt'}">${f.e.main}</div><div class="mut">${f.e.sub}</div></div>`+E.filter(x=>x!==f).map(x=>row(x.k,x.e)).join('')}
+
+function plan(){const t=$('pt').value;if(!t)return;const[h,mm]=t.split(':').map(Number);let m=h*60+mm;if(m<240)m+=1440;const wkd=wkOf();
+$('pl').innerHTML=ROUTE[DIR].map(k=>row(k,est(predict(k,m,wkd),m))).join('');
+waitChart($('pp').value,wkd)}
+
+let CH=[];
+// Barras por hora (espera típica) y, debajo, la probabilidad de que el bus pase a tiempo
+const VERDE='#34c759',AMBAR='#ff9f0a',ROJO='#ff453a';
+const colEspera=w=>w<=7?VERDE:w<=12?AMBAR:ROJO,colProb=p=>p>=70?VERDE:p>=40?AMBAR:ROJO;
+let ELEGIDA=null;
+function pick(x){const t=CH.find(c=>c.x===x);if(!t)return;ELEGIDA=x;
+CH.forEach(c=>{const b=$('h'+c.x);if(b){b.classList.toggle('on',c.x===x);b.setAttribute('aria-pressed',c.x===x)}});
+const visto=t.vistos.length?`<div class="mut">Bus anotado cerca de las ${fmt(t.x)}: ${cuando(t.vistos)}</div>`:'';
+if(t.w==null){$('ecd').innerHTML=`<div class="lec"><div class="mut">Alrededor de las ${fmt(t.x)}</div><b>Sí ha pasado</b>${visto}</div>`;
+$('ecp').innerHTML='<p class="mut">Faltan esperas medidas a esta hora, así que no calculo minutos ni probabilidades. Usa el cronómetro para completarlo.</p>';return}
+$('ecd').innerHTML=`<div class="lec"><div class="mut">Si llegas a las ${fmt(t.x)}, lo típico es esperar</div><b>${Math.round(t.w)} min</b><div class="mut">Normalmente entre ${txr(t.a,t.b)} · pasaría ≈ ${fmt(t.x+t.w)}</div>${visto}</div>`;
+$('ecp').innerHTML='<h3>¿Pasa a tiempo?</h3><p class="mut">Probabilidad de que el bus llegue antes de:</p>'+[5,10,15,20].map(m=>{const p=Math.round(100*t.r.w.filter(w=>w<=m).length/t.r.w.length);return`<div class="prob"><div><span>${m} minutos</span><b>${p}%</b></div><div class="via"><i style="width:${p}%;background:${colProb(p)}"></i></div></div>`}).join('')+`<p class="mut">Según ${t.r.w.length} mediciones ${t.r.lbl}. Son pocas: tómalo como orientación.</p>`}
+// Una barra cada 30 minutos: de color si hay esperas medidas, gris si solo anotaste que pasó
+function waitChart(k,wkd){const S=[];if(k===BOARD[DIR])for(let x=240;x<=1620;x+=30){const r=predict(k,x,wkd),vistos=vistosEn(k,x-15,x+15);
+if(r.w.length>=3){const[a,b]=rango(r.w);S.push({x,r,a,b,w:med(r.w),vistos})}else if(vistos.length)S.push({x,r,w:null,vistos})}
+CH=S;
+if(!S.length){$('ec').innerHTML='<p class="mut">'+(k!==BOARD[DIR]?'Solo mido tu espera en '+P[BOARD[DIR]].toLowerCase()+' para este sentido.':'Aún no hay buses anotados aquí.')+'</p>';return}
+const mx=Math.max(10,...S.map(t=>t.w||0));
+const nw=new Date();let nm=nw.getHours()*60+nw.getMinutes();if(nm<240)nm+=1440;
+const antes=S.find(t=>t.x===ELEGIDA)||S.reduce((a,t)=>Math.abs(t.x-nm)<Math.abs(a.x-nm)?t:a);
+$('ec').innerHTML='<div id="ecd"></div><div class="barras" id="ecb">'+S.map(t=>`<button id="h${t.x}" aria-label="${fmt(t.x)}: ${t.w==null?'bus visto, sin espera medida':'típico '+Math.round(t.w)+' minutos'}" onclick="pick(${t.x})"><span class="alto"><span>${t.w==null?'':Math.round(t.w)}</span><i style="height:${t.w==null?14:Math.max(6,Math.round(105*t.w/mx))}px;background:${t.w==null?'#8e8e93':colEspera(t.w)}"></i></span><span class="hh">${fmt(t.x)}</span></button>`).join('')+`</div><div class="escala"><span><i style="background:${VERDE}"></i>hasta 7 min</span><span><i style="background:${AMBAR}"></i>8 a 12</span><span><i style="background:${ROJO}"></i>más de 12</span><span><i style="background:#8e8e93"></i>pasó, sin medir</span></div><p class="mut">Desliza las barras para ver más horas.</p><div class="parte" id="ecp"></div>`;
+pick(antes.x);
+const caja=$('ecb'),b=$('h'+antes.x);if(caja&&b&&b.offsetWidth)caja.scrollLeft=b.offsetLeft-caja.offsetLeft-caja.clientWidth/2}
+function porDia(k){const by={};R().filter(r=>r.p===k).forEach(r=>{(by[r.d]=by[r.d]||[]).push(r.m)});return by}
+function horarios(){const by=porDia($('sp').value),all=[];for(const d in by)by[d].forEach(m=>all.push({m,d}));all.sort((a,b)=>a.m-b.m);
+const C=[];all.forEach(x=>{const c=C[C.length-1];if(c&&x.m-c.l<=8){c.a.push(x);c.l=x.m}else C.push({a:[x],l:x.m})});
+const T=C.map(c=>({h:st(c.a.map(x=>x.m)).mean,dias:new Set(c.a.map(x=>x.d)).size})).sort((a,b)=>b.dias-a.dias||a.h-b.h).slice(0,6).sort((a,b)=>a.h-b.h);
+$('hr').innerHTML=T.length?barras(T.map(t=>[fmt(t.h),t.dias,t.dias+(t.dias>1?' días':' día'),FR[franja(t.h)][1]])):'<p class="mut">Sin registros en este punto.</p>'}
+function frecuencia(){const by=porDia($('sp').value),B=[[],[],[]];
+for(const d in by){const a=by[d].sort((x,y)=>x-y);for(let i=1;i<a.length;i++){const g=a[i]-a[i-1];if(g>=1.5&&g<=90)B[franja(a[i])].push(g)}}
+const n=B.flat().length;
+$('fq').innerHTML=n?barras(FR.map(([l,c],f)=>B[f].length?[l,med(B[f]),Math.round(med(B[f]))+' min',c]:null).filter(Boolean))+`<p class="mut">Minutos entre dos buses anotados el mismo día · ${n} intervalo${n>1?'s':''}${n<5?'. Muy pocos para fiarse.':''}</p>`:'<p class="mut">Anota varios buses el mismo día en este punto para medirlo.</p>'}
+function recorridos(){const rt=ROUTE[DIR],tramo=(u,v)=>viajes(u,v,null);
+let h='<div class="ruta">'+rt.map((k,i)=>{let s='';if(i){const a=tramo(rt[i-1],k).map(x=>x.d);s=`<div class="via2">${a.length?Math.round(med(a))+' min':'–'}</div>`}return s+`<div class="parada" style="color:var(--${k})"><i style="background:currentColor"></i>${P[k].replace('Mi ','').replace('La ','')}</div>`}).join('')+'</div>';
+const A=tramo(rt[0],rt[rt.length-1]);
+if(!A.length){$('vj').innerHTML='<p class="mut">Registra el mismo bus en dos puntos para medir el recorrido.</p>';return}
+h+=`<p class="mut" style="margin-top:12px">De ${P[rt[0]].toLowerCase()} a ${P[rt[rt.length-1]].toLowerCase()} según la hora</p>`+barras(FR.map(([l,c],f)=>{const a=A.filter(x=>franja(x.s)===f).map(x=>x.d);return a.length?[l,med(a),Math.round(med(a))+' min',c]:null}).filter(Boolean));
+$('vj').innerHTML=h+`<p class="mut">Valores típicos de ${A.length} viaje${A.length>1?'s':''}.</p>`}
+function bunch(){const days={},ex={};R().forEach(x=>{if(x.p===BOARD[DIR])days[x.d]=Math.min(days[x.d]??1e9,x.m);if(x.p==='x')(ex[x.d]=ex[x.d]||[]).push(x.m)});
+const ed=Object.keys(ex),nd=new Set([...Object.keys(days),...ed]).size;
+if(!ed.length){$('bu').innerHTML='<p class="mut">Aún no registras buses pegados.</p>';return}
+const gaps=[];ed.forEach(d=>{const t=(days[d]!=null?[days[d]]:[]).concat(ex[d]).sort((a,b)=>a-b);for(let i=1;i<t.length;i++)gaps.push(t[i]-t[i-1])});
+const mx=Math.max(...ed.map(d=>ex[d].length))+1,p=Math.round(100*ed.length/nd),C=2*Math.PI*42;
+$('bu').innerHTML=`<div class="aro"><svg viewBox="0 0 100 100" role="img" aria-label="${p}% de los días"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--soft)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ff7a30" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="700" fill="var(--tx)">${p}%</text></svg><div><b>${ed.length} de ${nd} días</b><p class="mut">llegaron buses pegados, hasta ${mx} seguidos${gaps.length?', separados ~'+med(gaps).toFixed(0)+' min':''}.</p></div></div>`}
+// Mapa de calor: día de la semana × hora (bloques de 2 horas desde las 5)
+function cobertura(){const A=R().filter(r=>r.p!=='x'),M={};
+A.forEach(r=>{const c=Math.min(10,Math.max(0,Math.floor((r.m-300)/120))),k=new Date(r.d+'T00:00').getDay()+'-'+c;M[k]=(M[k]||0)+1});
+const mx=Math.max(1,...Object.values(M)),horas=[...Array(11).keys()];
+let h='<div class="calor"><span></span>'+horas.map(c=>`<span>${(5+2*c)%24}</span>`).join('');
+[1,2,3,4,5,6,0].forEach((d,i)=>{h+=`<span>${'LMXJVSD'[i]}</span>`+horas.map(c=>{const v=M[d+'-'+c]||0;return`<i title="${v} llegadas">${v?`<u style="opacity:${(.25+.75*v/mx).toFixed(2)}"></u>`:''}</i>`}).join('')});
+$('cv').innerHTML=h+`</div><p class="mut" style="margin-top:8px">Más azul = más registros. Columnas: hora de inicio de cada bloque de 2 horas. ${A.length} llegadas en ${new Set(A.map(r=>r.d)).size} días.</p>`}
+let MAX=40,EDIT=null;
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const fecha=d=>DIAS[new Date(d+'T00:00').getDay()]+' '+Number(d.slice(8))+' '+MESES[d.slice(5,7)-1]+' '+d.slice(0,4);
+function tabla(){const meses=[...new Set(D.map(r=>r.d.slice(0,7)))].sort().reverse(),sel=meses.includes($('fm').value)?$('fm').value:'',fp=$('fp').value;
+$('fm').innerHTML='<option value="">Todos los meses</option>'+meses.map(x=>`<option value="${x}">${MESES[x.slice(5)-1]} ${x.slice(0,4)}</option>`).join('');$('fm').value=sel;
+const L=D.filter(r=>(!fp||r.p===fp)&&(!sel||r.d.startsWith(sel))).sort((x,y)=>x.d===y.d?y.m-x.m:(x.d<y.d?1:-1));
+let h=`<p class="mut">${L.length} registro${L.length===1?'':'s'}</p>`,dia='';
+L.slice(0,MAX).forEach(r=>{if(r.d!==dia){dia=r.d;h+=`<div class="day">${fecha(dia)}</div>`}
+h+=`<div class="reg"><span class="dot" style="background:var(--b${r.p})"></span><div><b>${fmt(r.m)}</b> ${P[r.p]}<div class="mut">${r.t==='v'?'vuelta':'ida'}${r.w!=null?' · esperé '+r.w+' min':''}</div></div><button aria-label="Editar" onclick="editar(${r.i})">✎</button><button aria-label="Borrar" onclick="del(${r.i})">✕</button></div>`});
+if(L.length>MAX)h+=`<div class="row"><button onclick="MAX+=100;tabla()">Ver más (${L.length-MAX} restantes)</button></div>`;
+$('tb').innerHTML=h}
+function editar(i){const r=D.find(x=>x.i===i);if(!r)return;EDIT=i;$('dlg').hidden=true;$('edd').value=r.d;$('edt').value=fmt(r.m);$('edr').value=r.t||'i';$('edp').value=r.p;$('edw').value=r.w??'';$('ede').textContent='';$('ed').hidden=false}
+function guardarEd(){const pos=D.findIndex(x=>x.i===EDIT),r=D[pos];if(!r){$('ed').hidden=true;return}
+const d=$('edd').value,t=$('edt').value,w=String($('edw').value).trim(),n=Object.assign({},r,{d,p:$('edp').value});
+if(!d||!t){$('ede').textContent='Falta la fecha o la hora.';return}
+if($('edr').value!==(r.t||'i'))n.t=$('edr').value;
+if(t!==fmt(r.m)){const[h,m]=t.split(':').map(Number);n.m=h*60+m}
+if(w==='')delete n.w;else n.w=Number(w);
+if(!valido(n)||n.w<0){$('ede').textContent='Revisa los datos.';return}
+if((n.t||'i')==='v'&&n.p==='p'){$('ede').textContent='En la vuelta no se registra Mi paradero.';return}
+if(JSON.stringify(n)===JSON.stringify(r)){$('ed').hidden=true;return}
+if(!copia())return;D[pos]=n;const ok=save();$('ed').hidden=true;render();
+if(ok)dialogo('Cambio guardado.',[['Deshacer',()=>{const j=D.findIndex(x=>x.i===r.i);if(j>=0){D[j]=r;save();render()}}],['Cerrar']])}
+function render(){btns();waitCard();live();plan();horarios();frecuencia();recorridos();esperas();bunch();cobertura();tabla();recordar()}
+
+function exp(){const b=$('bk');b.value=JSON.stringify(D);b.select();try{navigator.clipboard.writeText(b.value)}catch(e){}}
+function importar(texto){let a;try{a=JSON.parse(texto.trim())}catch(e){a=null}
+if(!Array.isArray(a)||!a.length||!a.every(valido)){dialogo('Ese texto no es un respaldo válido. No cambié nada.',[['Cerrar']]);return}
+const n=faltan(a);if(!n.length){dialogo('Ya tienes esos '+a.length+' registros. No cambié nada.',[['Cerrar']]);return}
+dialogo('El respaldo trae '+a.length+' registros y '+n.length+' son nuevos. ¿Sumarlos? No se borra nada.',[['Sí, sumar',()=>sumar(n)],['No']])}
+function imp(){importar($('bk').value)}
+function leer(inp){const f=inp.files[0];if(!f)return;f.text().then(importar,()=>dialogo('No pude leer el archivo.',[['Cerrar']]));inp.value=''}
+function recuperar(){const c=lee('an18_auto',[]);for(let i=c.length-1;i>=0;i--){const n=faltan(c[i].rows.filter(valido));if(n.length){dialogo('La copia del '+new Date(c[i].f).toLocaleString('es-PE')+' tiene '+n.length+' registro(s) que ya no están. ¿Recuperarlos?',[['Sí, recuperar',()=>sumar(n)],['No']]);return}}
+dialogo('No hay nada que recuperar de las copias automáticas.',[['Cerrar']])}
+const archivo=()=>'alimentador-respaldo-'+ds(new Date())+'.txt';
+function hecho(){pone('an18_bk',Date.now());recordar()}
+function recordar(){const u=lee('an18_bk',0),dias=Math.floor((Date.now()-u)/864e5),toca=D.length&&(!u||dias>=7);
+$('rec').textContent=toca?'💾 '+(u?'Hace '+dias+' días que no':'Todavía no')+' guardas un respaldo en archivo. Hazlo en la pestaña Datos.':'';
+$('rec2').textContent=u?'Último respaldo en archivo: '+new Date(u).toLocaleDateString('es-PE'):'Aún no has guardado un respaldo en archivo.'}
+async function bajar(){if(!D.length)return;const txt=JSON.stringify(D),nom=archivo();
+try{const dl=window.claude?await claude.use('downloads'):null;
+if(dl)await dl.save({filename:nom,data:txt});
+else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+hecho()}catch(e){dialogo('No se pudo descargar. Usa "Copiar respaldo".',[['Cerrar']])}}
+const paquete=()=>new File([JSON.stringify(D)],archivo(),{type:'text/plain'});
+async function compartir(){if(!D.length)return;try{await navigator.share({files:[paquete()]});hecho()}catch(e){if(e.name!=='AbortError')dialogo('No se pudo compartir. Usa "Descargar respaldo".',[['Cerrar']])}}
+{const t=new Date();$('md').value=ds(t);$('pt').value=z(t.getHours())+':'+z(t.getMinutes())}
+render();aviso(AVISO);setInterval(live,30000);
+try{$('bsh').hidden=!navigator.canShare({files:[paquete()]})}catch(e){}
+setInterval(()=>{if(WAIT&&$('wtm')){const s=Math.max(0,Math.floor((Date.now()-WAIT.t0)/1000));$('wtm').textContent=z(Math.floor(s/60))+':'+z(s%60)}},1000);
+(async()=>{try{
+const db=await claude.use('db'),user=await claude.use('user');
+const id=user?await user.id():null;
+if(!db||!id){cl('');return}
+const r=db.doc('data/users/'+id+'/an18'),sn=await r.get(),has=sn.exists&&sn.data()&&Array.isArray(sn.data().rows);
+let subir=!has&&D.length>0;
+if(has){const nube=JSON.parse(JSON.stringify(sn.data().rows)),fuera=new Set(lee('an18_del',[])),base=nube.filter(x=>!fuera.has(x.i)),ids=new Set(base.map(x=>x.i)),solo=D.filter(x=>!ids.has(x.i));
+const mios=new Map(D.map(x=>[x.i,x])),distinto=base.some(x=>mios.has(x.i)&&JSON.stringify(mios.get(x.i))!==JSON.stringify(x));
+D=base.map(x=>mios.get(x.i)||x).concat(solo);subir=distinto||solo.length>0||base.length<nube.length;
+const w0=sn.data().w;if(w0&&w0.t0&&!WAIT)WAIT=JSON.parse(JSON.stringify(w0));if(!BLOQ)pone(K,D);render()}
+ref=r;if(subir&&!BLOQ)cloud();
+cl('☁ Guardado')}catch(e){cl('')}})();
+// App: abrir sin internet y pedir al celular que no borre los datos
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+</script></body></html>
