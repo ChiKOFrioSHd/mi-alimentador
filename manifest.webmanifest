@@ -1,7 +1,7 @@
 {
  "name": "Mi Alimentador",
- "short_name": "Alimentador",
- "description": "Cuánto falta para mi alimentador AN18",
+ "short_name": "Mi Alimentador",
+ "description": "Cuanto falta para el alimentador AN-18",
  "lang": "es",
  "id": "./",
  "start_url": "./",
